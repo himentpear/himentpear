@@ -1,0 +1,494 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280" role="img" aria-label="NamChieh · 南且书社 // ZOERN Architectural Drafting (Dark)">
+  <defs>
+    <style><![CDATA[
+      .sans {
+        font-family: 'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
+      }
+      .sc {
+        font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+      }
+      .mono {
+        font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace;
+      }
+
+      /* Sheet & Typography (Obsidian #161615 / #F8F6EF) */
+      .sheet-bg {
+        fill: #161615;
+        stroke: rgba(248, 246, 239, 0.16);
+        stroke-width: 1.2;
+      }
+      .telemetry {
+        font-size: 9px;
+        font-weight: 500;
+        fill: rgba(248, 246, 239, 0.56);
+        letter-spacing: 0.14em;
+      }
+      .telemetry-strong {
+        font-size: 9px;
+        font-weight: 600;
+        fill: rgba(248, 246, 239, 0.78);
+        letter-spacing: 0.14em;
+      }
+      .micro-callout {
+        font-size: 8.5px;
+        font-weight: 500;
+        fill: rgba(248, 246, 239, 0.64);
+        letter-spacing: 0.06em;
+      }
+
+      /* Construction Lines */
+      .draw-line {
+        fill: none;
+        stroke-linecap: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+      }
+      .const-axis {
+        stroke: rgba(248, 246, 239, 0.26);
+        stroke-width: 0.75;
+        vector-effect: non-scaling-stroke;
+      }
+      .const-faint {
+        stroke: rgba(248, 246, 239, 0.15);
+        stroke-width: 0.65;
+        vector-effect: non-scaling-stroke;
+      }
+      .const-accent {
+        stroke: rgba(248, 246, 239, 0.44);
+        stroke-width: 0.8;
+        vector-effect: non-scaling-stroke;
+      }
+      .const-group {
+        animation: constDim 0.8s cubic-bezier(0.22, 1, 0.36, 1) 2.2s both;
+      }
+      @keyframes constDim {
+        from { opacity: 1; }
+        to { opacity: 0.38; }
+      }
+
+      /* Registration Brackets & Partition */
+      .bracket {
+        fill: none;
+        stroke: rgba(248, 246, 239, 0.44);
+        stroke-width: 1;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: drawStroke 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+      }
+      .top-rule {
+        fill: none;
+        stroke: rgba(248, 246, 239, 0.14);
+        stroke-width: 0.75;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: drawStroke 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+      }
+      .partition-line {
+        fill: none;
+        stroke: rgba(248, 246, 239, 0.18);
+        stroke-width: 0.9;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: drawStroke 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+      }
+
+      @keyframes drawStroke {
+        from { stroke-dashoffset: 1; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      /* Act I: Drafting Datum Lines */
+      .d-diag { animation: drawStroke 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both; }
+      .d-corr { animation: drawStroke 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
+      .d-arc  { animation: drawStroke 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+      .d-ring {
+        fill: none;
+        stroke: rgba(248, 246, 239, 0.34);
+        stroke-width: 0.8;
+        stroke-dasharray: 2.5 2.5;
+        vector-effect: non-scaling-stroke;
+        animation: fadeIn 0.55s ease 0.28s both;
+      }
+      .d-callout { animation: fadeIn 0.45s ease 0.35s both; }
+
+      /* Act II: 6 Emblem Wireframes */
+      .wire {
+        fill: none;
+        stroke: rgba(248, 246, 239, 0.72);
+        stroke-width: 1.1;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+      }
+      .w-spine   { animation: drawStroke 0.62s cubic-bezier(0.45, 0, 0.25, 1) 0.40s both, wireFade 0.45s ease 1.72s forwards; }
+      .w-cover   { animation: drawStroke 0.92s cubic-bezier(0.45, 0, 0.25, 1) 0.52s both, wireFade 0.45s ease 2.15s forwards; }
+      .w-left    { animation: drawStroke 0.54s cubic-bezier(0.45, 0, 0.25, 1) 0.72s both, wireFade 0.45s ease 1.78s forwards; }
+      .w-mid     { animation: drawStroke 0.52s cubic-bezier(0.45, 0, 0.25, 1) 0.88s both, wireFade 0.45s ease 1.88s forwards; }
+      .w-short   { animation: drawStroke 0.46s cubic-bezier(0.45, 0, 0.25, 1) 1.04s both, wireFade 0.45s ease 1.94s forwards; }
+      .w-dot     { animation: drawStroke 0.42s cubic-bezier(0.45, 0, 0.25, 1) 1.24s both, wireFade 0.45s ease 2.02s forwards; }
+
+      @keyframes wireFade {
+        from { stroke-opacity: 1; }
+        to { stroke-opacity: 0; }
+      }
+
+      /* Act III: Directional 45deg Clip-Sweep Ink Fill */
+      .ink-fill {
+        fill: #F8F6EF;
+      }
+
+      /* Penhead Spark */
+      .spark {
+        opacity: 0;
+        animation: sparkLife 1.15s ease 0.45s both;
+      }
+      @keyframes sparkLife {
+        0%   { opacity: 0; }
+        12%  { opacity: 1; }
+        82%  { opacity: 1; }
+        100% { opacity: 0; }
+      }
+
+      /* Act IV: NamChieh Lockup Typography & Plucked Divider */
+      .nam-divider {
+        fill: none;
+        stroke: #F8F6EF;
+        stroke-opacity: 0.72;
+        stroke-width: 1.2;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: drawStroke 0.42s cubic-bezier(0.16, 1, 0.3, 1) 1.60s both;
+      }
+      .nam-wordmark {
+        font-size: 48px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        fill: #F8F6EF;
+      }
+      .nam-move {
+        animation: riseNam 0.62s cubic-bezier(0.22, 1, 0.36, 1) 1.72s both;
+      }
+      @keyframes riseNam {
+        from { transform: translateY(7px); }
+        to { transform: translateY(0px); }
+      }
+
+      .nam-sub {
+        font-size: 18px;
+        font-weight: 400;
+        fill: #F8F6EF;
+        animation: subTrack 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1.90s both;
+      }
+      @keyframes subTrack {
+        0%   { opacity: 0; letter-spacing: 0.88em; transform: translateY(-4px); }
+        28%  { opacity: 1; }
+        100% { opacity: 1; letter-spacing: 0.42em; transform: translateY(0px); }
+      }
+
+      /* Act V: Right Title Block (Zoern Nameplate) */
+      .np-micro {
+        font-size: 9px;
+        font-weight: 600;
+        fill: rgba(248, 246, 239, 0.58);
+        letter-spacing: 0.16em;
+        animation: fadeIn 0.45s ease 1.82s both;
+      }
+      .np-name {
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        fill: #F8F6EF;
+      }
+      .np-name-ghost {
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        fill: none;
+        stroke: rgba(248, 246, 239, 0.25);
+        stroke-width: 0.8;
+        animation: ghostFlash 0.7s ease 1.95s both;
+      }
+      @keyframes ghostFlash {
+        0%   { opacity: 0; }
+        45%  { opacity: 0.8; }
+        100% { opacity: 0; }
+      }
+      .zoern-move {
+        animation: riseZoern 0.62s cubic-bezier(0.22, 1, 0.36, 1) 1.96s both;
+      }
+      @keyframes riseZoern {
+        from { transform: translateY(6px); }
+        to { transform: translateY(0px); }
+      }
+
+      .np-handle {
+        font-size: 12px;
+        font-weight: 500;
+        fill: rgba(248, 246, 239, 0.70);
+        letter-spacing: 0.06em;
+        animation: fadeSlideUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 2.22s both;
+      }
+      .np-rule {
+        fill: none;
+        stroke: rgba(248, 246, 239, 0.28);
+        stroke-width: 0.9;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: drawStroke 0.5s cubic-bezier(0.16, 1, 0.3, 1) 2.08s both;
+      }
+      .np-cn {
+        font-size: 14px;
+        font-weight: 500;
+        fill: #F8F6EF;
+        letter-spacing: 0.24em;
+        animation: fadeSlideUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) 2.42s both;
+      }
+      .np-en {
+        font-size: 9px;
+        font-weight: 500;
+        fill: rgba(248, 246, 239, 0.58);
+        letter-spacing: 0.11em;
+        animation: fadeSlideUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) 2.54s both;
+      }
+      .np-foot {
+        font-size: 8.5px;
+        font-weight: 500;
+        fill: rgba(248, 246, 239, 0.54);
+        letter-spacing: 0.12em;
+        animation: fadeIn 0.5s ease 2.74s both;
+      }
+      .np-foot-strong {
+        font-size: 8.5px;
+        font-weight: 600;
+        fill: rgba(248, 246, 239, 0.76);
+        letter-spacing: 0.12em;
+        animation: fadeIn 0.5s ease 2.82s both;
+      }
+
+      @keyframes fadeSlideUp {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0px); }
+      }
+
+      /* Subtle infinite ambient telemetry pulse */
+      .pulse-dot {
+        fill: #F8F6EF;
+        animation: fadeIn 0.4s ease 2.85s both, pulseBeacon 2.8s ease-in-out 3.3s infinite;
+      }
+      .pulse-ring {
+        fill: none;
+        stroke: #F8F6EF;
+        stroke-width: 0.75;
+        animation: fadeIn 0.4s ease 2.85s both, pulseRing 2.8s ease-out 3.3s infinite;
+      }
+      @keyframes pulseBeacon {
+        0%, 100% { opacity: 0.85; }
+        50% { opacity: 0.32; }
+      }
+      @keyframes pulseRing {
+        0%   { opacity: 0.45; transform: scale(1); }
+        70%  { opacity: 0; transform: scale(2.4); }
+        100% { opacity: 0; transform: scale(2.4); }
+      }
+    ]]></style>
+
+    <!-- Directional 45deg clip-sweeps in emblem local space (direct rect + SMIL for 100% SVG-in-img compatibility) -->
+    <clipPath id="clip-spine">
+      <rect x="-130" y="-220" width="0" height="440" transform="translate(185.5 179) rotate(45)">
+        <animate attributeName="width" from="0" to="265" begin="1.28s" dur="0.44s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.16 1 0.3 1" />
+      </rect>
+    </clipPath>
+    <clipPath id="clip-bar-left">
+      <rect x="-130" y="-220" width="0" height="440" transform="translate(185.5 179) rotate(45)">
+        <animate attributeName="width" from="0" to="265" begin="1.38s" dur="0.38s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.16 1 0.3 1" />
+      </rect>
+    </clipPath>
+    <clipPath id="clip-bar-mid">
+      <rect x="-130" y="-220" width="0" height="440" transform="translate(185.5 179) rotate(45)">
+        <animate attributeName="width" from="0" to="265" begin="1.48s" dur="0.38s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.16 1 0.3 1" />
+      </rect>
+    </clipPath>
+    <clipPath id="clip-bar-short">
+      <rect x="-130" y="-220" width="0" height="440" transform="translate(185.5 179) rotate(45)">
+        <animate attributeName="width" from="0" to="265" begin="1.56s" dur="0.36s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.16 1 0.3 1" />
+      </rect>
+    </clipPath>
+    <clipPath id="clip-dot">
+      <rect x="-130" y="-220" width="0" height="440" transform="translate(185.5 179) rotate(45)">
+        <animate attributeName="width" from="0" to="265" begin="1.66s" dur="0.28s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.16 1 0.3 1" />
+      </rect>
+    </clipPath>
+    <clipPath id="clip-cover-ribbon">
+      <rect x="-130" y="-220" width="0" height="440" transform="translate(185.5 179) rotate(45)">
+        <animate attributeName="width" from="0" to="265" begin="1.62s" dur="0.56s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.16 1 0.3 1" />
+      </rect>
+    </clipPath>
+
+    <!-- Optical slit-masks for NamChieh and ZOERN -->
+    <clipPath id="clip-namchieh">
+      <rect x="242" y="162" width="250" height="0">
+        <animate attributeName="y" from="162" to="102" begin="1.72s" dur="0.62s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" />
+        <animate attributeName="height" from="0" to="60" begin="1.72s" dur="0.62s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" />
+      </rect>
+    </clipPath>
+    <clipPath id="clip-zoern">
+      <rect x="606" y="136" width="255" height="0">
+        <animate attributeName="y" from="136" to="84" begin="1.96s" dur="0.62s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" />
+        <animate attributeName="height" from="0" to="52" begin="1.96s" dur="0.62s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" />
+      </rect>
+    </clipPath>
+  </defs>
+
+  <!-- Outer Architectural Sheet -->
+  <rect class="sheet-bg" x="1" y="1" width="898" height="278" rx="6" />
+
+  <!-- Corner Registration Brackets -->
+  <path class="bracket" pathLength="1" d="M 14 26 L 14 14 L 26 14" />
+  <path class="bracket" pathLength="1" d="M 874 14 L 886 14 L 886 26" />
+  <path class="bracket" pathLength="1" d="M 14 254 L 14 266 L 26 266" />
+  <path class="bracket" pathLength="1" d="M 874 266 L 886 266 L 886 254" />
+
+  <!-- Top Sheet Telemetry Bar -->
+  <text x="28" y="29" class="mono telemetry" style="animation: fadeIn 0.45s ease 0.1s both">SHEET 01 // 45.0° AXIS</text>
+  <line class="top-rule" pathLength="1" x1="204" y1="25.5" x2="660" y2="25.5" />
+  <line class="top-rule" pathLength="1" x1="28" y1="39" x2="872" y2="39" />
+  <text x="854" y="29" text-anchor="end" class="mono telemetry-strong" style="animation: fadeIn 0.45s ease 0.2s both">SYS.NODE // HIMENTPEAR</text>
+  <g transform="translate(866, 25.5)">
+    <circle class="pulse-ring" cx="0" cy="0" r="2.6" />
+    <circle class="pulse-dot" cx="0" cy="0" r="2.4" />
+  </g>
+
+  <!-- Vertical Architectural Partition Rule -->
+  <line class="partition-line" pathLength="1" x1="588" y1="54" x2="588" y2="248" />
+  <path class="bracket" pathLength="1" d="M 583 54 L 593 54 M 583 248 L 593 248 M 584 167 L 592 167" />
+
+  <!-- ========================================================= -->
+  <!-- MAIN LEFT STAGE: NamChieh · 南且书社 (Emblem + Lockup)     -->
+  <!-- ========================================================= -->
+
+  <!-- Construction Geometry (dims cleanly to refined blueprint whisper after ink fills) -->
+  <g class="const-group">
+    <g transform="translate(120, 152) scale(0.52) translate(-185.5, -179)">
+      <!-- Primary 45° diagonal & perpendicular datum axes -->
+      <line class="draw-line const-axis d-diag" pathLength="1" x1="16" y1="9.5" x2="355" y2="348.5" />
+      <line class="draw-line const-faint d-diag" pathLength="1" x1="22" y1="342.5" x2="349" y2="15.5" />
+
+      <!-- 5 parallel 45° structural corridors -->
+      <line class="draw-line const-faint d-corr" pathLength="1" x1="14" y1="164" x2="210" y2="360" />
+      <line class="draw-line const-faint d-corr" pathLength="1" x1="56" y1="104" x2="174" y2="222" />
+      <line class="draw-line const-faint d-corr" pathLength="1" x1="94" y1="78" x2="206" y2="190" />
+      <line class="draw-line const-faint d-corr" pathLength="1" x1="130" y1="44" x2="244" y2="158" />
+      <line class="draw-line const-faint d-corr" pathLength="1" x1="170" y1="0" x2="355" y2="185" />
+
+      <!-- Outer circumscribing arc + R12.0 dot compass calibration ring -->
+      <path class="draw-line const-faint d-arc" pathLength="1" d="M 70 60 A 164 164 0 1 1 68 296" />
+      <circle class="d-ring" cx="150.5" cy="69" r="19" />
+      <path class="draw-line const-accent d-arc" pathLength="1" d="M 143 69 L 158 69 M 150.5 61.5 L 150.5 76.5" />
+
+      <!-- Center AXIS Δ crosshair -->
+      <path class="draw-line const-accent d-diag" pathLength="1" d="M 176 179 L 195 179 M 185.5 169.5 L 185.5 188.5" />
+
+      <!-- 45.0° Protractor anchor arc & vertical datum below spine cap -->
+      <line class="draw-line const-accent d-corr" pathLength="1" x1="34" y1="178" x2="34" y2="240" />
+      <path class="draw-line const-accent d-arc" pathLength="1" d="M 34 218 A 40 40 0 0 0 62.3 206.3" />
+
+      <!-- R12.0 Leader line -->
+      <path class="draw-line const-accent d-corr" pathLength="1" d="M 140 58 L 116 34 L 78 34" />
+    </g>
+
+    <!-- Crisp unscaled micro-coordinate callouts -->
+    <g class="d-callout">
+      <text x="34" y="61" class="mono micro-callout">AXIS Δ 45.0°</text>
+      <text x="61" y="79" text-anchor="end" class="mono micro-callout">R12.0</text>
+      <text x="39" y="186" class="mono micro-callout">45.0°</text>
+    </g>
+  </g>
+
+  <!-- Exact 6-Path Emblem: Wireframes + Clip-Swept Solid Fills + Penhead Spark -->
+  <g transform="translate(120, 152) scale(0.52) translate(-185.5, -179)">
+    <!-- Technical Wireframes -->
+    <path id="wire-spine" class="wire w-spine" pathLength="1" d="M 30 172 C 26 173 26 178 29 182 L 186 339 C 189 342 192 341 195 338 C 198 335 196 332 193 329 L 38 173 C 35 170 32 171 30 172 Z" />
+    <path id="wire-bar-left" class="wire w-left" pathLength="1" d="M 77 125 C 79 124 81 126 83 128 L 152 197 C 158 203 157 211 152 217 L 148 221 C 145 224 143 221 140 218 L 70 148 C 65 143 65 138 69 133 L 74 127 C 75 126 76 125 77 125 Z" />
+    <path id="wire-bar-mid" class="wire w-mid" pathLength="1" d="M 110 94 C 113 93 116 95 119 98 L 188 167 C 193 171 193 176 189 180 C 186 183 181 182 177 178 L 106 107 C 102 103 103 98 106 96 C 107 95 109 94 110 94 Z" />
+    <path id="wire-bar-short" class="wire w-short" pathLength="1" d="M 182 87 C 184 86 186 88 189 91 L 223 125 C 229 131 229 138 224 144 L 220 149 C 217 152 215 151 212 148 L 176 111 C 171 106 171 101 174 96 L 180 89 C 181 88 181 87 182 87 Z" />
+    <path id="wire-dot" class="wire w-dot" pathLength="1" d="M 150.5 57 C 157.3 57 162.5 62.5 162.5 69 C 162.5 75.7 157.3 81 150.5 81 C 143.7 81 138.5 75.7 138.5 69 C 138.5 62.5 143.7 57 150.5 57 Z" />
+    <path id="wire-cover-ribbon" class="wire w-cover" pathLength="1" d="M 185 17 C 181 16 179 21 176 25 C 173 30 174 36 178 40 L 278 141 C 285 148 285 156 279 163 L 185 257 C 182 260 183 264 188 264 L 215 269 C 218 269 220 271 220 276 L 223 300 C 223 304 227 306 231 302 L 337 196 C 345 188 345 178 339 169 L 189 19 C 187 17 186 17 185 17 Z" />
+
+    <!-- Solid Ink Fills via Directional 45° Clip-Sweep -->
+    <path class="ink-fill" clip-path="url(#clip-spine)" d="M 30 172 C 26 173 26 178 29 182 L 186 339 C 189 342 192 341 195 338 C 198 335 196 332 193 329 L 38 173 C 35 170 32 171 30 172 Z" />
+    <path class="ink-fill" clip-path="url(#clip-bar-left)" d="M 77 125 C 79 124 81 126 83 128 L 152 197 C 158 203 157 211 152 217 L 148 221 C 145 224 143 221 140 218 L 70 148 C 65 143 65 138 69 133 L 74 127 C 75 126 76 125 77 125 Z" />
+    <path class="ink-fill" clip-path="url(#clip-bar-mid)" d="M 110 94 C 113 93 116 95 119 98 L 188 167 C 193 171 193 176 189 180 C 186 183 181 182 177 178 L 106 107 C 102 103 103 98 106 96 C 107 95 109 94 110 94 Z" />
+    <path class="ink-fill" clip-path="url(#clip-bar-short)" d="M 182 87 C 184 86 186 88 189 91 L 223 125 C 229 131 229 138 224 144 L 220 149 C 217 152 215 151 212 148 L 176 111 C 171 106 171 101 174 96 L 180 89 C 181 88 181 87 182 87 Z" />
+    <path class="ink-fill" clip-path="url(#clip-dot)" d="M 150.5 57 C 157.3 57 162.5 62.5 162.5 69 C 162.5 75.7 157.3 81 150.5 81 C 143.7 81 138.5 75.7 138.5 69 C 138.5 62.5 143.7 57 150.5 57 Z" />
+    <path class="ink-fill" clip-path="url(#clip-cover-ribbon)" d="M 185 17 C 181 16 179 21 176 25 C 173 30 174 36 178 40 L 278 141 C 285 148 285 156 279 163 L 185 257 C 182 260 183 264 188 264 L 215 269 C 218 269 220 271 220 276 L 223 300 C 223 304 227 306 231 302 L 337 196 C 345 188 345 178 339 169 L 189 19 C 187 17 186 17 185 17 Z" />
+
+    <!-- Traveling Drafting Penhead Spark following cover-ribbon contour -->
+    <g class="spark">
+      <circle cx="0" cy="0" r="14" fill="rgba(245, 210, 128, 0.36)" />
+      <path d="M -9 0 L 9 0 M 0 -9 L 0 9" stroke="#F8F6EF" stroke-width="1.4" />
+      <circle cx="0" cy="0" r="3.4" fill="#FFFFFF" stroke="#F8F6EF" stroke-width="1.2" />
+      <animateMotion dur="0.92s" begin="0.52s" fill="freeze"
+        path="M 185 17 C 181 16 179 21 176 25 C 173 30 174 36 178 40 L 278 141 C 285 148 285 156 279 163 L 185 257 C 182 260 183 264 188 264 L 215 269 C 218 269 220 271 220 276 L 223 300 C 223 304 227 306 231 302 L 337 196 C 345 188 345 178 339 169 L 189 19 C 187 17 186 17 185 17 Z" />
+    </g>
+  </g>
+
+  <!-- NamChieh Optical Slit-Mask Reveal -->
+  <g clip-path="url(#clip-namchieh)">
+    <text x="248" y="148" class="sans nam-wordmark nam-move">NamChieh</text>
+  </g>
+
+  <!-- 1.2px Horizontal Divider (+22% past h) with Damped Harmonic Plucked-String Settle -->
+  <path class="nam-divider" pathLength="1" d="M 248 167 Q 386 167 524 167">
+    <animate attributeName="d"
+      begin="1.84s" dur="0.82s" fill="freeze"
+      values="M 248 167 Q 386 167 524 167;
+              M 248 167 Q 386 157 524 167;
+              M 248 167 Q 386 174 524 167;
+              M 248 167 Q 386 162.5 524 167;
+              M 248 167 Q 386 169.5 524 167;
+              M 248 167 Q 386 165.8 524 167;
+              M 248 167 Q 386 167.5 524 167;
+              M 248 167 Q 386 167 524 167"
+      keyTimes="0;0.14;0.30;0.46;0.62;0.78;0.90;1" />
+  </path>
+
+  <!-- 南且书社 Vernier-Caliper Tracking Contraction -->
+  <text x="249" y="197" class="sc nam-sub">南且书社</text>
+
+  <!-- ========================================================= -->
+  <!-- RIGHT TITLE BLOCK: Zoern 个人名牌 (Personal Nameplate)     -->
+  <!-- ========================================================= -->
+  <g id="zoern-nameplate">
+    <text x="614" y="75" class="mono np-micro">NAMEPLATE // 01</text>
+    <path class="bracket" pathLength="1" d="M 858 65 L 870 65 L 870 77" />
+
+    <!-- ZOERN Optical Slit-Mask + Drafting Ghost -->
+    <text x="612" y="122" class="sans np-name-ghost">ZOERN</text>
+    <g clip-path="url(#clip-zoern)">
+      <text x="612" y="122" class="sans np-name zoern-move">ZOERN</text>
+    </g>
+
+    <text x="614" y="146" class="mono np-handle">@himentpear</text>
+
+    <!-- Aligned Datum Hairline (y = 167) -->
+    <line class="np-rule" pathLength="1" x1="614" y1="167" x2="870" y2="167" />
+
+    <!-- Bilingual Subtitle -->
+    <text x="614" y="193" class="sc np-cn">个人成长势</text>
+    <text x="614" y="211" class="mono np-en">PERSONAL GROWTH MOMENTUM</text>
+
+    <!-- Bottom Telemetry + Pulsing Status Beacon -->
+    <text x="614" y="238" class="mono np-foot">INDIE GAME DEV · A2A</text>
+    <text x="854" y="238" text-anchor="end" class="mono np-foot-strong">PUBLIC_BETA</text>
+    <g transform="translate(866, 234.5)">
+      <circle class="pulse-ring" cx="0" cy="0" r="2.6" />
+      <circle class="pulse-dot" cx="0" cy="0" r="2.4" />
+    </g>
+  </g>
+</svg>

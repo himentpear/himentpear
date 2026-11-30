@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="./assets/banner.svg" width="100%" alt="ZOERN // Personal Growth Momentum" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/banner.svg" />
+  <img src="./assets/banner.svg" width="100%" alt="NamChieh · 南且书社 // ZOERN Architectural Drafting" />
+</picture>
 
 <br><br>
 
